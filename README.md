@@ -1,3 +1,41 @@
+
+# 🖥️ Trabajo Práctico Desarrollo de Software - Grupo 04
+
+Este proyecto implementa una **API REST** con arquitectura multicapa, aplicando patrones de diseño, principios SOLID y buenas prácticas de desarrollo.  
+Se centra en la seguridad, persistencia de datos y pruebas automatizadas.
+
+---
+
+## 🚀 Tecnologías utilizadas
+- **C# / .NET 8**
+- **ASP.NET Core Web API**
+- **Entity Framework Core** (ORM)
+- **MySQL** (Base de datos)
+- **JWT (JSON Web Tokens)** para autenticación
+- **xUnit / NUnit** para pruebas unitarias
+- **Moq** para uso de mocks
+
+---
+
+## 📌 Funcionalidades principales
+- Endpoints API seguros con autenticación mediante JWT.
+- Persistencia de datos con Entity Framework Core.
+- Implementación de patrones de diseño (Repository, Unit of Work).
+- Pruebas unitarias para validar la lógica de negocio.
+- Uso de mocks para aislar dependencias en las pruebas.
+- Arquitectura multicapa:  
+  - **Capa de Presentación** (API Controllers)  
+  - **Capa de Negocio** (Servicios)  
+  - **Capa de Datos** (Repositories, Contexto DB)  
+
+---
+
+## 🔧 Instalación y ejecución
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/usuario/Tp-Grupa--Dsw-Grupo-04.git
+
 2. Abrir la solución
 
 Abrir el proyecto con Visual Studio 2022.
