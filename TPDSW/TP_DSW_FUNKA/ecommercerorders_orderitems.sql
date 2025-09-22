@@ -1,0 +1,59 @@
+-- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
+--
+-- Host: localhost    Database: ecommercerorders
+-- ------------------------------------------------------
+-- Server version	5.5.5-10.4.32-MariaDB
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `orderitems`
+--
+
+DROP TABLE IF EXISTS `orderitems`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `orderitems` (
+  `OrderItemId` char(36) NOT NULL,
+  `OrderId` char(36) NOT NULL,
+  `ProductId` char(36) NOT NULL,
+  `Quantity` int(11) NOT NULL,
+  `UnitPrice` decimal(18,2) NOT NULL,
+  `Subtotal` decimal(18,2) NOT NULL,
+  PRIMARY KEY (`OrderItemId`),
+  KEY `OrderId` (`OrderId`),
+  KEY `ProductId` (`ProductId`),
+  CONSTRAINT `orderitems_ibfk_1` FOREIGN KEY (`OrderId`) REFERENCES `orders` (`OrderId`),
+  CONSTRAINT `orderitems_ibfk_2` FOREIGN KEY (`ProductId`) REFERENCES `products` (`ProductId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `orderitems`
+--
+
+LOCK TABLES `orderitems` WRITE;
+/*!40000 ALTER TABLE `orderitems` DISABLE KEYS */;
+INSERT INTO `orderitems` VALUES ('090693de-0ab4-4f9f-8dca-f5d321a294d0','58139a8c-d25a-4252-9649-7c4a852efb8e','8bb3fe10-837c-403a-9543-57a24b2181f4',1,999.99,999.99),('328d4677-2d61-4493-ba6c-6280d038eece','861e192e-a501-4c5c-a111-dd128634f8e6','11111111-1111-1111-1111-111111111111',1,5999.99,5999.99),('372986ba-654e-42e1-ad1e-d9ebfdf6c6a9','e22cb211-d070-4827-a65d-2a3f045cea84','11111111-1111-1111-1111-111111111111',1,5999.99,5999.99),('3a71b1f4-225d-4c80-9f94-d71801d70816','bb90f5dd-b9a6-4902-830e-4de86bc87e55','8bb3fe10-837c-403a-9543-57a24b2181f4',1,999.99,999.99),('6171f503-8908-41c7-8f62-85a27bf637bf','a24af581-186c-4d37-a534-a12c8f55fc83','11111111-1111-1111-1111-111111111111',1,5999.99,5999.99),('724faf1c-9863-42af-b40c-7fa8d6aea2dd','a0c469a7-ff2a-40df-a73e-1ba0e55e52a5','8bb3fe10-837c-403a-9543-57a24b2181f4',1,999.99,999.99),('c346941d-e5cf-4c2e-803b-c80acd8487a4','f060ec77-c683-47a8-b906-70e613fc1653','8bb3fe10-837c-403a-9543-57a24b2181f4',1,999.99,999.99),('d2ff1d85-7a8c-4868-9f94-24a66e103c8d','acfe78c4-ed8e-4bbe-851a-449fa2ca0e9b','11111111-1111-1111-1111-111111111111',1,5999.99,5999.99);
+/*!40000 ALTER TABLE `orderitems` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2025-09-21  0:05:32
